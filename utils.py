@@ -43,18 +43,19 @@ def procesar_tablero(tablero:np.ndarray,nombre_FEN:str):
 
     casillas=np.array(casillas, dtype=np.uint8)
     etiquetas=[]
-    fila_FEN=nombre_FEN.split("-")
-    color_blanco=True #ARRIBA IZQUIERDA ->SIEMPRE BLANCO
-    for fila in fila_FEN:
-        for char in fila:
-            if char in ["1","2","3","4","5","6","7","8"]:
-                for _ in range(int(char)):
-                    etiquetas.append("HB" if color_blanco else "HN")
+    if nombre_FEN is not None:
+        fila_FEN=nombre_FEN.split("-")
+        color_blanco=True #ARRIBA IZQUIERDA ->SIEMPRE BLANCO
+        for fila in fila_FEN:
+            for char in fila:
+                if char in ["1","2","3","4","5","6","7","8"]:
+                    for _ in range(int(char)):
+                        etiquetas.append("HB" if color_blanco else "HN")
+                        color_blanco = not color_blanco
+                else:
+                    etiquetas.append(char)
                     color_blanco = not color_blanco
-            else:
-                etiquetas.append(char)
-                color_blanco = not color_blanco
-        color_blanco = not color_blanco
+            color_blanco = not color_blanco
     return casillas,etiquetas
 
 def mostrar_imagen(matriz,nombre="Imagen"):
