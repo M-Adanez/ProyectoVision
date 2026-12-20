@@ -1,0 +1,92 @@
+\begin{thebibliography}{10}
+
+\bibitem{chesscom}
+{Chess.com}.
+\newblock {Chess.com: Plataforma de ajedrez en línea}.
+\newblock \url{https://www.chess.com}, 2026.
+\newblock Consultado el 12 de noviembre de 2026.
+
+\bibitem{gemini2026ajedrez}
+{Google Gemini}.
+\newblock Imagen generada por ia: Tablero de ajedrez de madera sobre escritorio
+  con lámpara verde.
+\newblock Gemini (Modelo de generación de imágenes de Google), 2026.
+\newblock Prompt: ``generame una foto de portada''. Generada el 1 de diciembre
+  de 2026.
+
+\bibitem{opencv}
+{OpenCV Team}.
+\newblock {OpenCV: Open Source Computer Vision Library}.
+\newblock \url{https://opencv.org/}, 2026.
+\newblock Consultado el 3 de diciembre de 2026.
+
+\bibitem{paper1}
+Athanasios Masouris and Jan~C. van Gemert.
+\newblock {End-to-End Chess Recognition}.
+\newblock arXiv:2310.04086, \url{https://arxiv.org/abs/2310.04086}, 2023.
+\newblock Consultado el 19 de noviembre de 2026.
+
+\bibitem{stockfish}
+Tord Romstad, Marco Costalba, Joona Kiiski, and {The Stockfish developers}.
+\newblock {Stockfish: Motor de ajedrez de código abierto}.
+\newblock \url{https://stockfishchess.org/}, 2026.
+\newblock Consultado el 19 de noviembre de 2026.
+
+\bibitem{lczero}
+{The LCZero Authors}.
+\newblock {Leela Chess Zero: Motor de ajedrez de código abierto basado en
+  redes neuronales}.
+\newblock \url{https://lczero.org/es/}, 2026.
+\newblock Consultado el 19 de noviembre de 2026.
+
+\bibitem{dataset_hemed}
+Mohammed Hemed.
+\newblock {Chessboard-digital-images\_with\_fen}.
+\newblock
+  \url{https://huggingface.co/datasets/MohammedHemed/Chessboard-digital-images_with_fen},
+  2025.
+\newblock Dataset en formato YOLO. Consultado el 12 de noviembre de 2026.
+
+\bibitem{lichess}
+{Lichess}.
+\newblock {lichess.org: Ajedrez en línea gratuito y de código abierto}.
+\newblock \url{https://lichess.org}, 2026.
+\newblock Consultado el 12 de noviembre de 2026.
+
+\bibitem{generadorKoryakinp}
+koryakinp.
+\newblock {chess-generator}.
+\newblock \url{https://github.com/koryakinp/chess-generator}, 2026.
+\newblock Repositorio de código fuente. Consultado el 17 de noviembre de 2026.
+
+\bibitem{openCV_hog}
+{OpenCV Team}.
+\newblock {cv::HOGDescriptor Struct Reference (OpenCV 3.0.0 Documentation)}.
+\newblock
+  \url{https://docs.opencv.org/3.0.0/d5/d33/structcv_1_1HOGDescriptor.html#a723b95b709cfd3f95cf9e616de988fc8},
+  2015.
+\newblock Consultado el 1 de diciembre de 2026.
+
+\bibitem{wikipedia_fen}
+{Colaboradores de Wikipedia}.
+\newblock {Notación de Forsyth-Edwards --- Wikipedia{,} La enciclopedia
+  libre}.
+\newblock \url{https://es.wikipedia.org/wiki/Notaci%C3%B3n_de_Forsyth-Edwards},
+  2026.
+\newblock Consultado el 12 de noviembre de 2026.
+
+\bibitem{wikipedia_captura_paso}
+{Colaboradores de Wikipedia}.
+\newblock {Captura al paso --- Wikipedia{,} La enciclopedia libre}.
+\newblock \url{https://es.wikipedia.org/wiki/Captura_al_paso}, 2026.
+\newblock Consultado el 1 de diciembre de 2026.
+
+\bibitem{wikipedia_cincuenta_movimientos}
+{Colaboradores de Wikipedia}.
+\newblock {Regla de los cincuenta movimientos --- Wikipedia{,} La enciclopedia
+  libre}.
+\newblock
+  \url{https://es.wikipedia.org/wiki/Regla_de_los_cincuenta_movimientos}, 2026.
+\newblock Consultado el 1 de diciembre de 2026.
+
+\end{thebibliography}

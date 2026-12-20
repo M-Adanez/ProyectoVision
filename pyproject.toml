@@ -1,0 +1,10 @@
+[project]
+name = "proyecto-markel-adanez"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "huggingface-hub>=2.4.0",
+    "matplotlib>=3.11.2",
+    "opencv-contrib-python>=5.0.0.93",
+    "scikit-learn>=1.9.1",
+]

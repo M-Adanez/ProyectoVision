@@ -1,0 +1,84 @@
+\glsdefs@newdocentry{opencv}%
+{%
+name={\acronymfont {\glsentryshort {opencv}}},%
+sort={cv2},%
+type={acronym},%
+first={cv2},%
+firstplural={cv2s},%
+text={cv2},%
+plural={cv2s},%
+description={OpenCV},%
+descriptionplural={OpenCV},%
+symbol={\relax },%
+symbolplural={\relax },%
+user1={},%
+user2={},%
+user3={},%
+user4={},%
+user5={},%
+user6={},%
+long={OpenCV},%
+longplural={OpenCVs},%
+short={cv2},%
+shortplural={cv2s},%
+counter={page},%
+parent={},%
+%
+}%
+
+\glsdefs@newdocentry{cnn}%
+{%
+name={\acronymfont {\glsentryshort {cnn}}},%
+sort={CNN},%
+type={acronym},%
+first={CNN},%
+firstplural={CNNs},%
+text={CNN},%
+plural={CNNs},%
+description={Red Neuronal Convolucional},%
+descriptionplural={Red Neuronal Convolucional},%
+symbol={\relax },%
+symbolplural={\relax },%
+user1={},%
+user2={},%
+user3={},%
+user4={},%
+user5={},%
+user6={},%
+long={Red Neuronal Convolucional},%
+longplural={Red Neuronal Convolucionals},%
+short={CNN},%
+shortplural={CNNs},%
+counter={page},%
+parent={},%
+%
+}%
+
+\glsdefs@newdocentry{kNN}%
+{%
+name={\acronymfont {\glsentryshort {kNN}}},%
+sort={kNN},%
+type={acronym},%
+first={kNN},%
+firstplural={kNNs},%
+text={kNN},%
+plural={kNNs},%
+description={k-Nearest Neighbours},%
+descriptionplural={k-Nearest Neighbours},%
+symbol={\relax },%
+symbolplural={\relax },%
+user1={},%
+user2={},%
+user3={},%
+user4={},%
+user5={},%
+user6={},%
+long={k-Nearest Neighbours},%
+longplural={k-Nearest Neighbourss},%
+short={kNN},%
+shortplural={kNNs},%
+counter={page},%
+parent={},%
+%
+}%
+

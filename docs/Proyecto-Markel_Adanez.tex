@@ -1,0 +1,212 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel} % "es-tabla" cambia "Cuadro" por "Tabla"
+\usepackage[spanish]{todonotes}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{geometry}
+\usepackage[acronym]{glossaries}
+
+\graphicspath{{res/}}
+
+
+\geometry{margin=3.25cm}
+%Estilos de páginas
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[L]{\small\textit{Identificación y Clasificación de Piezas en un Tablero de Ajedrez}}
+
+
+\fancyfoot[R]{\small Página \thepage}
+\fancyfoot[L]{\small Markel Adánez Perez}
+
+\renewcommand{\headrulewidth}{0.4pt} % Línea fina bajo el encabezado
+\renewcommand{\footrulewidth}{0.4pt} % Línea fina sobre el pie (pon 0pt si no la quieres)
+                 
+\title{\Huge\bfseries Identificación y Clasificación de Piezas en un tablero de Ajedrez}
+\author{
+	\LARGE{Markel Adánez Perez}\\[0.8em]
+	\Large{Universidad de Deusto} \\
+	\large{Facultad de Ingeniería}
+}
+
+
+\date{\today}
+
+\begin{document}
+	
+%NOMBRES DE COSAS
+\renewcommand{\abstractname}{Abstract}
+
+%%ACRONIMOS
+\newacronym{opencv}{cv2}{OpenCV}
+\newacronym{cnn}{CNN}{Red Neuronal Convolucional}
+\newacronym{kNN}{kNN}{k-Nearest Neighbours}
+
+	
+	\begin{titlepage}
+		\maketitle
+		\thispagestyle{empty} % Anula el número de página
+		
+		\begin{abstract}
+			
+			Siendo el ajedrez un juego que existe desde hace mas de 1500 años, es fácil entender porque esta tan extendido en la sociedad actual. De la misma manera, aunque el juego como tal lleve mas de 500 años sin sufrir a penas cambios las maneras de jugarlo han cambiado enormemente. Desde tener que desplazarse a un lugar común creado específicamente para jugar al ajedrez; juntarse con alguien en un parque y jugar una partida u hoy en día abrir \textit{``chess.com''\cite{chesscom}} y jugar contra gente del otro lado del mundo. Hoy en día los profesionales dedican mucho mas tiempo a analizar posiciones y entender jugadas que a jugar partidas, por lo que contar con modelo detector de piezas es clave para mejorar.
+		\end{abstract}
+		
+		\vspace{1cm}
+		
+		\listoftodos 
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.8\textwidth]{portada_ajedrez.jpeg}
+			\caption{Imagen de Tablero de Ajedrez~\cite{gemini2026ajedrez}}
+		\end{figure}
+		
+
+	\end{titlepage}
+	\tableofcontents
+	\newpage
+
+	\section{Introducción}
+	
+		La finalidad de este trabajo es poder identificar y clasificar las piezas de ajedrez colocadas en un tablero visto desde arriba. Antes de nada conviene entender un poco como se juega al ajedrez ya que es fácil dar por hecho muchas cosas que se van a hacer en este trabajo cuando sabes jugar, por ello he incluido en el apéndice~\ref{sec:IntroAjedrez} la idea general de qué es el ajedrez y como se juega para poder entender bien el problema abordado.
+		
+		También transformaremos las imágenes una vez procesadas en texto tipo FEN, que es el formato mas común para codificar posiciones de ajedrez globalmente. Explico como funciona en el apéndice~\ref{sec:FEN}.
+		
+		El trabajo lo realizare mediante \gls{opencv}\cite{opencv}, ya que es la librería mas usada hoy en día para este tipo de trabajos. Nos permite desde recortar, limpiar y suavizar imágenes hasta crear modelos y descriptores como veremos más adelante.
+		
+	\section{Estado del Arte}
+	
+		\subsection{Trabajos Anteriores}
+		
+			Obviamente, siendo el ajedrez un juego tan popular globalmente como antes hemos mencionado, no soy el primero ni el último al que se le ha ocurrido detectar las piezas de un tablero de ajedrez. Existen diversos papers como por ejemplo~\cite{paper1}, el cual se centra en desde una imagen desde un ángulo picado pasar al formato ``digital'' como con el que estoy trabajando, esta es una tarea increíblemente difícil ya que cada juego de ajedrez puede tener piezas distintas y no es fácil reconocer todas sin equivocarse. Este será un problema que plantearé en el apartado \ref{sec:datagen}, pero al que después daremos solución en el apartado \todo[inline]{Poner en que sección esta}
+			.
+		
+		\subsection{Objetivo}
+		
+			El objetivo que yo quiero cumplir es el de conseguir que a partir de una imagen, se pueda sacar la información FEN de la posición para que, en un futuro, se pueda usar para mejorar modelos como Stockfish~\cite{stockfish} o Lc0~\cite{lczero} sean mejores en su trabajo, que es jugar los movimientos mas óptimos posibles y ayudar a los jugadores a mejorar y entender porque un movimiento es mejor que otro.
+		
+	\section{Datos}
+		
+		\subsection{Obtención de los Datos}
+		
+			La primera idea era obtener los datos desde el dataset de Mohammed Hemed\cite{dataset_hemed} a través de HuggingFace. Estos datos son realmente útiles porque tenemos tanto las imágenes directamente en el formato que nos lo presentan paginas como \textit{``chess.com''\cite{chesscom}} o \textit{``lichess.org''\cite{lichess}}, que son las principales webs de ajedrez online.
+			
+			Sin embargo, debido a que este proyecto es una primera iteración para la generación de un modelo para la identificación y clasificación, no voy a usar ese dataset. Páginas como las que hemos mencionado antes, dispones de distintos estilos y tipos de tableros que varían en color y diseño. Esto puede dificultar mucho el desarrollo ya que puede confundir piezas con otras, y aunque puede ser un extra para este tipo de trabajo, no es en lo que me voy a centrar. 
+		
+		\subsection{Generación de los Datos\label{sec:datagen}}
+		
+			 Ya que dispongo del generador\cite{generadorKoryakinp} con el que Mohmmed Hemed creó el dataset, voy a generar un nuevo dataset solo con un tipo de estilo para que así el modelo no confunda las piezas ni casillas con otras piezas de otros estilos distintos (Figura~\ref{fig:tablero1}). Esto nos asegura que nuestro modelo sea consistente con los resultados y que las predicciones de piezas sean las mejores posibles, ya que al ser siempre las mismas no serán confundidas con otras.
+			 
+			 Un matiz importante es que al ser entrenado el modelo con solo este tipo de imágenes, solo sabrá detectar el estilo de este tipo de fichas. De todas formas con los filtros que aplicaremos a nuestras fichas es muy posible que aprenda a detectar patrones como altura, anchura y forma de las piezas que pueden ser comunes a otros estilos.
+			 
+			 \begin{figure}[H]
+			 	\centering
+			 	\includegraphics[width=0.6\textwidth]{1b1b3k-8-4N3-8-3B4-8-1K6-8.jpeg}
+			 	\caption{Imagen de tablero en formato correcto}
+			 	\label{fig:tablero1}
+			\end{figure}
+		
+		\todo{EXPLICAR QUE AL FINAL HE USADO OTROS ESTILOS}
+		
+		\subsection{Procesamiento de Datos}
+		
+			Como es lógico, si queremos obtener unos resultados confiables y precisos, no podemos pasarle al modelo que vayamos a utilizar la imagen completa del tablero, esto haría que, para obtener unos resultados medianamente decentes tuviéramos que entrenarlo con muchísimos datos, y en temas como el procesamiento de imágenes no podemos permitirnos tanto poder de computación ni almacenamiento.
+			
+			Ya que solo puede haber una ficha en cada casilla a la vez, recortaremos el tablero en casillas independientes y entrenaremos al modelo con ellas. Sabemos que en el ajedrez hay 6 tipos de fichas y que cada una puede ser tanto blanca como negra:
+				\begin{itemize}
+					\item Peón
+					\item Caballo
+					\item Alfil
+					\item Torre
+					\item Dama o Reina
+					\item Rey
+				\end{itemize}
+			
+			Realmente ya que para entrenar el modelo utilizaremos solo casillas independientes, no nos importa cuantos haya de cada uno, al fin y al cabo cada jugador comienza con 8 peones, 2 caballos, 2 alfiles, 2 torres una dama y un rey pero los peones pueden convertirse en cualquier pieza(excepto en el rey) así que no es necesario saber donde esta cada una ni a quien tiene al lado mas que para la reconstrucción final y para la generación del FEN.
+			
+		\subsubsection{Color}
+			Todos sabemos que en ajedrez hay piezas/casillas blancas y negras, sin embargo debido a estilos personalizables en muchas de las páginas web, podemos llegar a tener colores como rojo/azul o morado/verde. Esto hace que nuestro modelo tenga que aprender patrones que en verdad no sirven para nada, ya que los colores no son realmente relevantes aparte del blanco y del negro(aunque haya diferentes colores siempre hay uno más claro y otro más oscuro).
+			
+			\todo{PONER TABLERO EXóTICO}
+			
+			Para solucionar este problema es importante la buena selección de un filtro de color, yo use el \textit{``cv2.IMREAD\_GRAYSCALE''} al leer las imágenes, así desde el inicio tengo un solo canal de color lo cual divide entre 3 el tamaño en bytes de cada imagen, también es importante elegir un descriptor acorde al problema. En la siguiente sección ~\ref{sec:hog} explicaremos los filtros que hemos aplicado a las imágenes para nuestro modelo que aprenda bien.
+		
+		\subsubsection{HOGDescriptor\label{sec:hog}}
+			Para este trabajo me pareció lo mas apropiado usar HOGDescriptor de cv2~\cite{openCV_hog}. HOG significa \textit{``Histogram of Oriented Gradients''} y lo que hace es identificar bordes y sacar un histograma de hacia donde apuntan los gradientes de los mismos. Esto fundamentalmente nos permite sacar la forma aproximada de la pieza en cuestión, lo cual veremos que es una excelente manera de codificar piezas de ajedrez debido a que todas tienen la misma forma. 
+			
+			La decisión de usar HOGDescriptor también nos supone una ventaja en el aspecto de los colores, ya que no necesitamos memorizarlos, solo saber la forma que tiene y si es mas claro que oscuro.
+			
+			Para el calculo de bordes también decidí quitarle una fila de píxeles de cada uno de los lados de la casilla del tablero. Esta información no nos aportaba nada ya que la casilla es siempre blanca o negra y las piezas no se ajustan tanto a las esquinas. Sin embargo el rendimiento era mucho mejor ya que nuestras casillas de 400x400 deben ser divididas entre 8(porque en HOGDescriptor usamos un cellSize de 8x8) y si no lo hubiéramos quitado se hubieran descartado pixeles del centro de la imagen(abajo y a la derecha de cada uno de los 6 bloques en los que se divide la figura), lo cual seguramente, nos hubiera dado peores resultados al perder información del centro de la imagen.
+	
+	\section{Entrenamiento de Modelo}
+		\subsection{Justificación de la Elección de Modelo}
+			Como antes he mencionado, las piezas de ajedrez son siempre las mismas, por lo que no tiene sentido usar un modelo de muchos parámetros ni una \gls{cnn}. Necesitamos algo mucho más consistente que nos de buenos resultados para datos conocidos.
+			
+			El modelo que he elegido es \gls{kNN} por dos razones. La primera es que es muy barato computacionalmente tanto entrenar el modelo con inferir datos, por lo que podemos entrenar varios modelos y ver cual es el que da mejores resultados. La segunda es que es perfecto para nuestra tarea pues va a comparar los histogramas dados por HOG con los de las nuevas piezas que vea(que serán bastante parecidas), así que espero unos resultados muy buenos.
+		\subsection{kNN}
+	
+	\appendix
+	
+	\section{Nociones Básicas de Ajedrez\label{sec:IntroAjedrez}}
+	
+	\section{Notación FEN\label{sec:FEN}}
+	La notación FEN~\cite{wikipedia_fen}(Forsyth-Edwards Notation) es la convención estándar de codificar posiciones de ajedrez hoy en día. Se compone de 6 campos separados por espacios, esta es la información que contiene.
+	
+	\begin{enumerate}
+		\item Indicador de posición de piezas en el tablero:
+		\begin{itemize}
+			\item Cada pieza tiene un carácter identificativo individual. Se usan letras mayúsculas para las piezas blancas y letras minúsculas para piezas negras.
+				
+				\begin{itemize}
+					\item P/p : Peones(Pawn)
+					\item N/n : Caballos(Knight)
+					\item B/b : Alfíl (Bishop)
+					\item R/r : Torre (Rook)
+					\item Q/q : Dama o Reina(Queen)
+					\item K/k : Rey(King)
+				\end{itemize}
+			
+			\item La cantidad de espacios seguidos se representan con un solo numero. Si hay 3 espacios seguidos en esa fila pondremos un 3, si hay 4 espacios pondremos un 4.
+			
+			\item Cada vez que acabamos una fila ponemos el carácter ``/'' para indicar que termina. 
+		\end{itemize}
+
+		
+		\item Turno: Para representar el turno pondremos w(white/blancas) o b(black/negras)
+		
+		\item Enroques disponibles:
+			 \begin{itemize}
+			 	\item K: Enroque corto blanco(King's side / O-O-O)
+			 	\item k: Enroque corto negro
+			 	\item Q: Enroque largo blanco(Queen's side / O-O)
+			 	\item q: Enroque largo blanco
+			 	\item - : no hay enroques disponibles
+			 \end{itemize} 
+		
+		\item Captura al Paso(En Passant~\cite{wikipedia_captura_paso}) disponibles: Pondremos al casilla disponible a la que se puede llegar tras la captura al paso. Por ejemplo e3 o d6. Si no aplica poner ``-''.
+		
+		\item Contador de medios movimientos: Un número que aumenta en uno cada vez que un jugador mueve una pieza. Se reinicia cada vez que se mueve un peón o hay una captura(Regla de los 50 movimientos~\cite{wikipedia_cincuenta_movimientos})
+		
+		\item Contador de Movimientos: Número que aumenta en 1 cada vez que las negras mueven una pieza.
+	\end{enumerate}
+	
+	Con esto se puede representar cualquier posición de ajedrez, sin embargo nuestros datos al tener solamente la posición, nos limitaremos a la primera parte, la de la colocación de las piezas. Por ejemplo, para nuestro caso, la Figura \ref{fig:tablero2} tendria el siguiente FEN: 1B1K4-b1n1N1Q1-8-8-8-8-7k-r7
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.6\textwidth]{1B1K4-b1n1N1Q1-8-8-8-8-7k-r7.jpeg}
+		\caption{Imagen de tablero}
+		\label{fig:tablero2}
+	\end{figure}
+	
+	\section{Uso de la IA}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}
