@@ -2,7 +2,7 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[spanish]{babel} % "es-tabla" cambia "Cuadro" por "Tabla"
+\usepackage[spanish, es-tabla]{babel} % "es-tabla" cambia "Cuadro" por "Tabla"
 \usepackage[spanish]{todonotes}
 \usepackage[hidelinks]{hyperref}
 \usepackage{graphicx}
@@ -61,7 +61,7 @@
 		
 		\vspace{1cm}
 		
-		\listoftodos 
+
 		\begin{figure}[H]
 			\centering
 			\includegraphics[width=0.8\textwidth]{portada_ajedrez.jpeg}
@@ -85,8 +85,7 @@
 	
 		\subsection{Trabajos Anteriores}
 		
-			Obviamente, siendo el ajedrez un juego tan popular globalmente como antes hemos mencionado, no soy el primero ni el último al que se le ha ocurrido detectar las piezas de un tablero de ajedrez. Existen diversos papers como por ejemplo~\cite{paper1}, el cual se centra en desde una imagen desde un ángulo picado pasar al formato ``digital'' como con el que estoy trabajando, esta es una tarea increíblemente difícil ya que cada juego de ajedrez puede tener piezas distintas y no es fácil reconocer todas sin equivocarse. Este será un problema que plantearé en el apartado \ref{sec:datagen}, pero al que después daremos solución en el apartado \todo[inline]{Poner en que sección esta}
-			.
+			Obviamente, siendo el ajedrez un juego tan popular globalmente como antes hemos mencionado, no soy el primero ni el último al que se le ha ocurrido detectar las piezas de un tablero de ajedrez. Existen diversos papers como por ejemplo~\cite{paper1}, el cual se centra en desde una imagen desde un ángulo picado pasar al formato ``digital'' como con el que estoy trabajando, esta es una tarea increíblemente difícil ya que cada juego de ajedrez puede tener piezas distintas y no es fácil reconocer todas sin equivocarse. Este será un problema que plantearé en el apartado \ref{sec:datagen}, pero al que después daremos solución en el apartado \ref{sec:resultados}.
 		
 		\subsection{Objetivo}
 		
@@ -113,7 +112,7 @@
 			 	\label{fig:tablero1}
 			\end{figure}
 		
-		\todo{EXPLICAR QUE AL FINAL HE USADO OTROS ESTILOS}
+		Sin embargo, como hemos mencionado antes conseguiremos solucionar este problema más tarde, en el apartado \ref{sec:resultados}
 		
 		\subsection{Procesamiento de Datos}
 		
@@ -134,9 +133,15 @@
 		\subsubsection{Color}
 			Todos sabemos que en ajedrez hay piezas/casillas blancas y negras, sin embargo debido a estilos personalizables en muchas de las páginas web, podemos llegar a tener colores como rojo/azul o morado/verde. Esto hace que nuestro modelo tenga que aprender patrones que en verdad no sirven para nada, ya que los colores no son realmente relevantes aparte del blanco y del negro(aunque haya diferentes colores siempre hay uno más claro y otro más oscuro).
 			
-			\todo{PONER TABLERO EXóTICO}
+
+			\begin{figure}[H]
+				\centering
+				\includegraphics[width=0.6\textwidth]{1b1B4-6K1-8-8-8-6Np-2N5-6k1.jpeg}
+				\caption{Imagen de tablero en formato correcto}
+				\label{fig:tablero_colores}
+			\end{figure}
 			
-			Para solucionar este problema es importante la buena selección de un filtro de color, yo use el \textit{``cv2.IMREAD\_GRAYSCALE''} al leer las imágenes, así desde el inicio tengo un solo canal de color lo cual divide entre 3 el tamaño en bytes de cada imagen, también es importante elegir un descriptor acorde al problema. En la siguiente sección ~\ref{sec:hog} explicaremos los filtros que hemos aplicado a las imágenes para nuestro modelo que aprenda bien.
+			Para solucionar este problema es importante la buena selección de un filtro de color, yo he usado el \textit{``cv2.IMREAD\_GRAYSCALE''} al leer las imágenes, así desde el inicio tengo un solo canal de color lo cual divide entre 3 el tamaño en bytes de cada imagen, también es importante elegir un descriptor acorde al problema. En la siguiente sección ~\ref{sec:hog} explicaremos los filtros que hemos aplicado a las imágenes para nuestro modelo que aprenda bien.
 		
 		\subsubsection{HOGDescriptor\label{sec:hog}}
 			Para este trabajo me pareció lo mas apropiado usar HOGDescriptor de cv2~\cite{openCV_hog}. HOG significa \textit{``Histogram of Oriented Gradients''} y lo que hace es identificar bordes y sacar un histograma de hacia donde apuntan los gradientes de los mismos. Esto fundamentalmente nos permite sacar la forma aproximada de la pieza en cuestión, lo cual veremos que es una excelente manera de codificar piezas de ajedrez debido a que todas tienen la misma forma. 
@@ -144,18 +149,64 @@
 			La decisión de usar HOGDescriptor también nos supone una ventaja en el aspecto de los colores, ya que no necesitamos memorizarlos, solo saber la forma que tiene y si es mas claro que oscuro.
 			
 			Para el calculo de bordes también decidí quitarle una fila de píxeles de cada uno de los lados de la casilla del tablero. Esta información no nos aportaba nada ya que la casilla es siempre blanca o negra y las piezas no se ajustan tanto a las esquinas. Sin embargo el rendimiento era mucho mejor ya que nuestras casillas de 400x400 deben ser divididas entre 8(porque en HOGDescriptor usamos un cellSize de 8x8) y si no lo hubiéramos quitado se hubieran descartado pixeles del centro de la imagen(abajo y a la derecha de cada uno de los 6 bloques en los que se divide la figura), lo cual seguramente, nos hubiera dado peores resultados al perder información del centro de la imagen.
+			
+			El output de HOGDescriptor será directamente lo que le pasemos a nuestro modelo de clasificación, que como mencionaremos en el apartado \ref{sec:modelo}, será \gls{kNN}.
 	
 	\section{Entrenamiento de Modelo}
-		\subsection{Justificación de la Elección de Modelo}
+		\subsection{Justificación de la Elección de Modelo\label{sec:modelo}}
 			Como antes he mencionado, las piezas de ajedrez son siempre las mismas, por lo que no tiene sentido usar un modelo de muchos parámetros ni una \gls{cnn}. Necesitamos algo mucho más consistente que nos de buenos resultados para datos conocidos.
 			
 			El modelo que he elegido es \gls{kNN} por dos razones. La primera es que es muy barato computacionalmente tanto entrenar el modelo con inferir datos, por lo que podemos entrenar varios modelos y ver cual es el que da mejores resultados. La segunda es que es perfecto para nuestra tarea pues va a comparar los histogramas dados por HOG con los de las nuevas piezas que vea(que serán bastante parecidas), así que espero unos resultados muy buenos.
 		\subsection{kNN}
+			Debido a la propia naturaleza de kNN, este no necesita ser entrenado, simplemente guarda los vectores de los histograma de HOGDescriptor del set de train en un plano multidimensional(depende de las características del descriptor) con sus debidas labels, y después compara los histogramas de inferencia con los anteriormente guardados y asigna la etiqueta de los que estén mas próximos en ese espacio vectorial. Debido a que los datos que tenemos son etiquetados, este algoritmo se clasifica dentro de aprendizaje supervisado.
+			
+	\section{Resultados\label{sec:resultados}}
+		Como esperábamos al principio, después de usar HOGDescriptor con las imágenes y ``entrenar'' el modelo \gls{kNN}, los resultados obtenidos han sido perfectos, esto se debe a que la clasificación de piezas de ajedrez no es una tarea especialmente compleja. El descriptor HOGDescriptor y el algoritmo \gls{kNN} nos brindan una calidad excelente para nuestro modelo por lo que los resultados eran esperables. 
+		
+		Sin embargo, esto me llevó a darle otra vuelta a todo el trabajo ya que pensé en los distintos tipos de tableros y piezas que teníamos al principio. Ejecuté otra vez el generador de datos esta vez cambiando las piezas para que fueran aleatorias como eran al inicio(El generador daba problemas con los tableros por lo que mantuve el tablero original), así que el resultado son 1000 imágenes con posiciones y piezas aleatorias sobre un mismo tablero.
+		
+		Estos fueron los resultados después de ejecutar el modelo otra vez tras ser entrenado con los nuevos datos generados(Para mantener replicabilidad, mantuve la SEED=42 en durante todo el proceso). Como rasgo general el accuracy total fue de 1.00, es decir, perfecto:
+		\begin{table}[htbp]
+			\centering
+
+			\label{tab:resultados}
+			\begin{tabular}{|c|c|c|}
+				\hline
+				\textbf{Precisión} & \textbf{Recall} & \textbf{F1-Score} \\
+				\hline
+					0.99 & 0.99 & 0.99\\
+				\hline
+			\end{tabular}
+			\caption{Resultados de Modelo}
+		\end{table}
+		
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.8\textwidth]{matriz_confusion.png}
+			\caption{Matriz de Confusión}
+			\label{fig:m_conf}
+		\end{figure}
+		
+		Como podemos ver en la matriz de confusión, los resultados fueron prácticamente perfectos, sin embargo los fallos que se presentan se deben a confusiones con el color(confundir blancas con negras). Esto se debe a que HOGDescriptor se basa únicamente en la forma y por eso no capta el color con precisión. También se puede deber a que mezcla sets de piezas de un tipo con otro ya que puede que en el espacio de vectores de \gls{kNN}se sitúen físicamente cerca.
+		
+		\subsection{Mejoras Posibles}
+		
+			Si tuviera que mejorar este proceso lo haría en dos aspectos.
+			
+			\begin{itemize}
+				\item \textbf{Colores}: Como acabo de mencionar, se podría aplicar alguna otra característica para ser mas precisos con el color, como podría ser un threshold basado en el propio tablero o algún modelo más avanzado de reconocimiento. Sin embargo esto es residual ya que la accuracy total fue de 1.00.
+				\item \textbf{Tiempo y Espacio}: Debido a que \gls{kNN} tiene que guardar todos los vectores en un solo archivo, este acaba siendo enorme($\approx$ 180 MB) para un modelo, lo que también causa que tarde sobre 10 segundos para inferir cada imagen. Esto no es mucho pero si queremos inferir tableros de partidas ``blitz'', las cuales tienen que acabar en 2 minutos y sus movimientos son cada 2 segundos, se hace imposible. 
+				
+				Para solucionar esto intentaría filtrar los gradientes de HOGDescriptor para ver cuales son realmente útiles y cuales podemos desechar.
+			\end{itemize}
 	
 	\appendix
 	
 	\section{Nociones Básicas de Ajedrez\label{sec:IntroAjedrez}}
-	
+		El ajedrez es un juego que lleva existiendo desde el año 600, su primera versión es de la India y se llamaba ``chaturanga''. En este juego, dos jugadores intentar atacar al rey en un tablero de 8x8, donde cada pieza puede moverse de una manera. Es un juego de estrategia al que se estima que mas del 70\% de los adultos han jugado alguna vez. Sobre las piezas se explica mas en el apéndice \ref{sec:FEN}.
+		
+		El organismo que lo regula es FIDE, y aunque como se puede imaginar, no tiene apenas cambios, es el organismo que organiza los torneos mundiales y el que da reconocimientos como GM(Grand Master), IM(International Master) o NM(National Master); al igual que sus variantes femeninas.
+
 	\section{Notación FEN\label{sec:FEN}}
 	La notación FEN~\cite{wikipedia_fen}(Forsyth-Edwards Notation) es la convención estándar de codificar posiciones de ajedrez hoy en día. Se compone de 6 campos separados por espacios, esta es la información que contiene.
 	
@@ -207,6 +258,7 @@
 	\end{figure}
 	
 	\section{Uso de la IA}
+		En este trabajo el uso de la Inteligencia Artificial se baso en el uso del generador(Ya que estaba programado en C\#), algunas ayudas con ciertos aspectos de LaTeX, y con ayuda para el uso de HOGDescriptor y otras funciones de \gls{opencv}. En ningún caso se le asignaron tareas completas y solo se uso como herramienta de asistencia.
 \bibliographystyle{unsrt}
 \bibliography{references}
 \end{document}

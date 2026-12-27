@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2026.5.21)  3 DEC 2026 13:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2026.5.21)  27 DEC 2026 16:33
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1000,18 +1000,14 @@ Package hyperref Info: Link coloring OFF on input line 42.
 \@gls@deffile=\write5
 \openout5 = `Proyecto-Markel_Adanez.glsdefs'.
 
- (Proyecto-Markel_Adanez.tdo)
-\tf@tdo=\write6
-\openout6 = `Proyecto-Markel_Adanez.tdo'.
-
-<res/portada_ajedrez.jpeg, id=74, 331.4784pt x 185.0112pt>
+<res/portada_ajedrez.jpeg, id=79, 331.4784pt x 185.0112pt>
 File: res/portada_ajedrez.jpeg Graphic file (type jpg)
 <use res/portada_ajedrez.jpeg>
 Package pdftex.def Info: res/portada_ajedrez.jpeg  used on input line 67.
 (pdftex.def)             Requested size: 330.05322pt x 184.22028pt.
  [1
 
-{C:/Users/m.adanez/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}] [2
+{C:/Users/m.adanez/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}
 pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
@@ -1021,8 +1017,8 @@ l.72 	\end{titlepage}
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 )
-\tf@toc=\write7
-\openout7 = `Proyecto-Markel_Adanez.toc'.
+\tf@toc=\write6
+\openout6 = `Proyecto-Markel_Adanez.toc'.
 
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
@@ -1030,60 +1026,71 @@ been already used, duplicate ignored
 <to be read again> 
                    \relax 
 l.74 	\newpage
-               [1]
-Package hyperref Info: bookmark level for unknown todo defaults to 0 on input l
-ine 88.
-
-pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has 
-been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.102 		
-         [2]
-<res/1b1b3k-8-4N3-8-3B4-8-1K6-8.jpeg, id=147, 301.125pt x 301.125pt>
+               [1] [2]
+<res/1b1b3k-8-4N3-8-3B4-8-1K6-8.jpeg, id=148, 301.125pt x 301.125pt>
 File: res/1b1b3k-8-4N3-8-3B4-8-1K6-8.jpeg Graphic file (type jpg)
 <use res/1b1b3k-8-4N3-8-3B4-8-1K6-8.jpeg>
 Package pdftex.def Info: res/1b1b3k-8-4N3-8-3B4-8-1K6-8.jpeg  used on input lin
-e 111.
+e 110.
 (pdftex.def)             Requested size: 247.54149pt x 247.55357pt.
-
-Overfull \hbox (16.28291pt too wide) in paragraph at lines 116--116
-[][][]\T1/cmr/m/n/10.95 EXPLICAR 
- []
-
-
-Overfull \hbox (16.28291pt too wide) in paragraph at lines 116--116
-[][][]\T1/cmr/m/n/10.95 EXPLICAR 
- []
-
-[3
+ [3
 pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.126 					\item A
-                  lfil <./res/1b1b3k-8-4N3-8-3B4-8-1K6-8.jpeg>] [4] [5]
-<res/1B1K4-b1n1N1Q1-8-8-8-8-7k-r7.jpeg, id=180, 301.125pt x 301.125pt>
+l.125 					\item A
+                  lfil <./res/1b1b3k-8-4N3-8-3B4-8-1K6-8.jpeg>]
+<res/1b1B4-6K1-8-8-8-6Np-2N5-6k1.jpeg, id=156, 301.125pt x 301.125pt>
+File: res/1b1B4-6K1-8-8-8-6Np-2N5-6k1.jpeg Graphic file (type jpg)
+<use res/1b1B4-6K1-8-8-8-6Np-2N5-6k1.jpeg>
+Package pdftex.def Info: res/1b1B4-6K1-8-8-8-6Np-2N5-6k1.jpeg  used on input li
+ne 139.
+(pdftex.def)             Requested size: 247.54149pt x 247.55357pt.
+ [4
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.145 		
+         <./res/1b1B4-6K1-8-8-8-6Np-2N5-6k1.jpeg>] [5]
+<res/matriz_confusion.png, id=179, 794.97pt x 650.43pt>
+File: res/matriz_confusion.png Graphic file (type png)
+<use res/matriz_confusion.png>
+Package pdftex.def Info: res/matriz_confusion.png  used on input line 185.
+(pdftex.def)             Requested size: 330.05322pt x 270.05243pt.
+ [6
+pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.191 		
+        
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.191 		
+         <./res/matriz_confusion.png>] [7]
+<res/1B1K4-b1n1N1Q1-8-8-8-8-7k-r7.jpeg, id=204, 301.125pt x 301.125pt>
 File: res/1B1K4-b1n1N1Q1-8-8-8-8-7k-r7.jpeg Graphic file (type jpg)
 <use res/1B1K4-b1n1N1Q1-8-8-8-8-7k-r7.jpeg>
 Package pdftex.def Info: res/1B1K4-b1n1N1Q1-8-8-8-8-7k-r7.jpeg  used on input l
-ine 204.
+ine 255.
 (pdftex.def)             Requested size: 247.54149pt x 247.55357pt.
-
-(Proyecto-Markel_Adanez.bbl
+ [8] (Proyecto-Markel_Adanez.bbl
 LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 6
 .
 
 (C:\Users\m.adanez\AppData\Local\Programs\MiKTeX\tex/latex/base\t1cmtt.fd
 File: t1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
-[6
-pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) ha
+[9
+pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.17 \bibitem{opencv}
-                      <./res/1B1K4-b1n1N1Q1-8-8-8-8-7k-r7.jpeg>]
+l.41 
+      <./res/1B1K4-b1n1N1Q1-8-8-8-8-7k-r7.jpeg>]
 Underfull \hbox (badness 10000) in paragraph at lines 43--49
 []\T1/cmr/m/n/10.95 Mohammed He-med.  Chessboard-digital-images_with_fen.  []$\
 T1/cmtt/m/n/10.95 https :
@@ -1101,7 +1108,7 @@ Underfull \hbox (badness 1062) in paragraph at lines 71--77
 ds --- Wi-ki-pe-dia,
  []
 
-) [7] (Proyecto-Markel_Adanez.aux
+) [10] (Proyecto-Markel_Adanez.aux
 LaTeX Info: Redefining \. on input line 16.
 LaTeX Info: Redefining \% on input line 16.
 )
@@ -1111,22 +1118,22 @@ L3 programming layer <2024-01-04>
  ***********
 Package rerunfilecheck Info: File `Proyecto-Markel_Adanez.out' has not changed.
 
-(rerunfilecheck)             Checksum: F7A785D460C1D2A64A612FD78410B654;2247.
+(rerunfilecheck)             Checksum: BC03E8602EFD387B866C010D30D8E984;2482.
  ) 
 Here is how much of TeX's memory you used:
- 30090 strings out of 474486
- 601683 string characters out of 5742339
- 1940542 words of memory out of 5000000
- 51865 multiletter control sequences out of 15000+600000
+ 29991 strings out of 474486
+ 599470 string characters out of 5742339
+ 1936542 words of memory out of 5000000
+ 51765 multiletter control sequences out of 15000+600000
  573137 words of font info for 67 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 117i,12n,121p,2492b,970s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 117i,12n,121p,2492b,683s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-pdfTeX warning (dest): name{glo:kNN} has been referenced but does not exist, re
+pdfTeX warning (dest): name{glo:cnn} has been referenced but does not exist, re
 placed by a fixed one
 
 
-pdfTeX warning (dest): name{glo:cnn} has been referenced but does not exist, re
+pdfTeX warning (dest): name{glo:kNN} has been referenced but does not exist, re
 placed by a fixed one
 
 
@@ -1139,8 +1146,8 @@ pi600\tcrm1095.pk> <C:\Users\m.adanez\AppData\Local\MiKTeX\fonts/pk/ljfour/jkna
 ppen/ec/dpi600\ecti1095.pk> <C:\Users\m.adanez\AppData\Local\MiKTeX\fonts/pk/lj
 four/jknappen/ec/dpi600\ecbx1200.pk> <C:\Users\m.adanez\AppData\Local\MiKTeX\fo
 nts/pk/ljfour/jknappen/ec/dpi600\ecbx1095.pk> <C:\Users\m.adanez\AppData\Local\
-MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1095.pk> <C:\Users\m.adanez\AppDa
-ta\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\m.ada
+MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\m.adanez\AppDa
+ta\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1095.pk> <C:\Users\m.ada
 nez\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1000.pk> <C:\Us
 ers\m.adanez\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1000.p
 k> <C:\Users\m.adanez\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\e
@@ -1148,10 +1155,11 @@ cbx1000.pk> <C:\Users\m.adanez\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec
 /dpi600\ecrm1200.pk> <C:\Users\m.adanez\AppData\Local\MiKTeX\fonts/pk/ljfour/jk
 nappen/ec/dpi600\ecrm1440.pk> <C:\Users\m.adanez\AppData\Local\MiKTeX\fonts/pk/
 ljfour/jknappen/ec/dpi600\ecrm1728.pk> <C:\Users\m.adanez\AppData\Local\MiKTeX\
-fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2488.pk>
-Output written on Proyecto-Markel_Adanez.pdf (9 pages, 912411 bytes).
+fonts/pk/ljfour/jknappen/ec/dpi600\ecbx2488.pk><C:/Users/m.adanez/AppData/Local
+/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
+Output written on Proyecto-Markel_Adanez.pdf (11 pages, 1221758 bytes).
 PDF statistics:
- 710 PDF objects out of 1000 (max. 8388607)
- 55 named destinations out of 1000 (max. 500000)
- 156 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 759 PDF objects out of 1000 (max. 8388607)
+ 59 named destinations out of 1000 (max. 500000)
+ 182 words of extra memory for PDF output out of 10000 (max. 10000000)
 

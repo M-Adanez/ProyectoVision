@@ -10,9 +10,10 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import accuracy_score, classification_report
 import pickle
 
+#NO PUEDO SUBIR LOS ARCHIVOS NI EL MODELO A ALUD PORQUE PESAN DEMASIADO, PONGO LOS ENLACES DE DESCARGA
 path_proyecto=Path("./")
 PATH_MODELOS=path_proyecto/ "modelos"
-PATH_DATA=path_proyecto/"data"
+PATH_DATA=path_proyecto/"data" #rellenar con datos de repositorio https://github.com/M-Adanez/ProyectoVision/tree/main/data
 
 PATH_DATA.mkdir(parents=True, exist_ok=True)
 PATH_MODELOS.mkdir(parents=True, exist_ok=True)
@@ -61,7 +62,7 @@ imgs_train, imgs_test, fens_train, fens_test = train_test_split(
 print("Train:", imgs_train.shape, fens_train.shape)
 print("Test:", imgs_test.shape, fens_test.shape)
 
-if ENTRENAR:=False:
+if ENTRENAR:=True:
     knn = KNeighborsClassifier(n_neighbors=5, metric="euclidean", n_jobs=-1)
     knn.fit(imgs_train, fens_train)
 
