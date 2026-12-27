@@ -34,8 +34,11 @@ def cargar_imagenes(carpeta:Path,nombre_archivo_out:str ="dataset"):
         # cv.destroyAllWindows()
     return lista_img,labels
 
-def procesar_tablero(tablero:np.ndarray,nombre_FEN:str):
 
+def procesar_tablero(tablero:np.ndarray,nombre_FEN:str):
+    """
+        Returnea las casillas en modo array y el fen en modo string. por separado
+    """
     casillas=[]
     for fila in np.vsplit(tablero,8): #son 8 casillas
         for casilla in np.hsplit(fila,8):
@@ -64,7 +67,7 @@ def mostrar_imagen(matriz,nombre="Imagen"):
     cv.destroyAllWindows()
 
 
-
+#HOGDescriptor para obtener paramoetros de cada casulla
 hog = cv.HOGDescriptor(
     _winSize=(48,48),
     _blockSize=(16, 16),
@@ -73,19 +76,25 @@ hog = cv.HOGDescriptor(
     _nbins=9)
 
 def procesar_casilla(casilla: np.ndarray) -> np.ndarray:
+    """
+    Recive una casilla y devuelve el Histograma de gradientes mediante HOGDescriptor
+    """
     cas = casilla[1:49, 1:49]#Dejar margen a los lados
 
     feat_hog = hog.compute(cas).flatten()
 
-    # 3. Imagen digital: Histograma de brillo en 32 intervalos (bins)
+    # histograma de brillo en 32 bins
     hist = cv.calcHist([cas], [0], None, [32], [0, 256]).flatten()
     hist = hist / (hist.sum() + 1e-7)  # Normalizamos entre 0 y 1 para equilibrar con HOG
 
-    # Concatenamos ambos en un único vector de 932 números por casilla
+    # concatenamos ambos en un único vector de 932 números por casilla
     return np.hstack([feat_hog, hist])
 
 
 def matriz_conf(fens_test,predicciones):
+    """
+        Genera y guarda una matriz de confusión
+    """
     clases = sorted(list(set(fens_test)))
     cm = confusion_matrix(fens_test, predicciones, labels=clases)
     fig, ax = plt.subplots(figsize=(11, 9))
@@ -102,4 +111,4 @@ def matriz_conf(fens_test,predicciones):
 
     plt.title("Matriz de Confusión - Clasificador kNN Ajedrez")
     plt.tight_layout()
-    plt.savefig("matriz_confusion.png", dpi=300)  # La guarda en alta calidad para la memoria
+    plt.savefig("matriz_confusion.png", dpi=300)  # La guarda en alta calidad porque sino no se leen los numeros

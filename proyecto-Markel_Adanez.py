@@ -12,7 +12,7 @@ import pickle
 
 #NO PUEDO SUBIR LOS ARCHIVOS NI EL MODELO A ALUD PORQUE PESAN DEMASIADO, PONGO LOS ENLACES DE DESCARGA
 path_proyecto=Path("./")
-PATH_MODELOS=path_proyecto/ "modelos"
+PATH_MODELOS=path_proyecto/ "modelos" #primero entrenar modelo o descargar: https://drive.google.com/file/d/1rA561MwmpHRyIg-a6KT5-rIXZN9ObN1I/view?usp=sharing
 PATH_DATA=path_proyecto/"data" #rellenar con datos de repositorio https://github.com/M-Adanez/ProyectoVision/tree/main/data
 
 PATH_DATA.mkdir(parents=True, exist_ok=True)
@@ -56,6 +56,7 @@ etiquetas_indiv=np.array(etiquetas_indiv)
 
 #ENTRENAMIENTO
 
+#separar train test con seed
 imgs_train, imgs_test, fens_train, fens_test = train_test_split(
     casillas_procesadas, etiquetas_indiv, test_size=0.2, random_state=42
 )
